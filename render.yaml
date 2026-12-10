@@ -1,0 +1,24 @@
+# Render "Blueprint" dosyası: Render bu dosyayı okuyup backend servisini kurar.
+# Gizli değerler (sync: false) depoya yazılmaz; Render ilk kurulumda panelde sorar.
+services:
+  - type: web
+    name: kosk-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # --proxy-headers: Render bir proxy arkasında çalışır. Bu bayrak olmadan bütün
+    # oyuncular proxy'nin IP'sinden geliyormuş gibi görünür ve IP limiti hepsini keser.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

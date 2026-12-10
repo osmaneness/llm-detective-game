@@ -1,0 +1,115 @@
+# Dedektif defterine düşebilecek ipuçlarının TAM listesi.
+# İpucu çıkarıcı serbest metin üretmez; bir cevapta bu ID'lerden hangilerinin
+# açığa çıktığını seçer.
+#
+# tur:
+#   baslangic  -> tutanaktan gelir, oyun başında defterde hazır
+#   kritik     -> doğru çözüm için gerekli zincirin halkası
+#   yaniltmaca -> doğru ama katile götürmeyen bilgi (oyuncuya türü GÖSTERİLMEZ)
+# kaynaklar: bu ipucunu verebilecek karakterler. Her kritik ipucunda en az iki
+#   kaynak olmasına çalıştık; tek kaynaklı olanlar yorumda belirtildi.
+
+- id: KAPI_ICERIDEN_KILITLI
+  tur: baslangic
+  metin: Çalışma odasının kapısı içeriden kilitliydi, anahtar iç taraftaydı.
+  kaynaklar: [tutanak]
+
+- id: KADEH_DOLU
+  tur: baslangic
+  metin: Konyak kadehi doluydu; Hayri Bey ondan içmemiş.
+  kaynaklar: [tutanak, sukru]
+
+- id: SU_BARDAGI
+  tur: baslangic
+  metin: Masadaki su bardağının yarısı içilmişti.
+  kaynaklar: [tutanak]
+
+- id: SELIM_KADEH_DEDI
+  tur: kritik
+  metin: Dr. Selim cesedin başında "zehir kadehte" dedi ve konyağı kimin hazırladığını sordu.
+  kaynaklar: [selim, nermin, kerem, sukru]
+
+- id: ILAC_SAATI_22
+  tur: kritik
+  metin: Hayri Bey her gece tam 22:00'de tansiyon ilacını suyla içerdi.
+  kaynaklar: [nermin, sukru]
+
+- id: KUTUYU_SELIM_DOLDURUR
+  tur: kritik
+  metin: Haftalık ilaç kutusunu her cumartesi Dr. Selim doldururdu.
+  kaynaklar: [nermin, sukru, selim]
+
+- id: ILAC_KUTUSU_KAYIP
+  tur: kritik
+  metin: İlaç kutusu hep masanın üstünde dururdu; tutanaktaki eşyalar arasında yok.
+  kaynaklar: [nermin, sukru]
+
+- id: SELIM_MERDIVEN_1915
+  tur: kritik
+  metin: Dr. Selim yemekten önce, 19:15'te çantasıyla üst kattaydı.
+  kaynaklar: [sukru, selim]   # selim ancak sıkıştırılınca kabul eder
+
+- id: SELIM_CEBINE_ATTI
+  tur: kritik
+  metin: Kapı kırıldığında Dr. Selim masadan küçük, tıkırdayan bir şeyi cebine attı.
+  kaynaklar: [kerem]          # tek kaynak: bilerek. Kerem'in kendi yalanı çözülünce verir.
+
+- id: HAYRI_2210_HAYATTA
+  tur: kritik
+  metin: 22:10'da odadan öksürük sesi geldi; Hayri Bey o saatte hayattaydı.
+  kaynaklar: [sukru]          # 22:20 sessizliği (kerem) ile birlikte ölüm aralığını verir
+
+- id: KAPI_2220_SESSIZ
+  tur: kritik
+  metin: 22:20'de kapı kilitliydi ve içeriden hiç ses gelmiyordu.
+  kaynaklar: [kerem]
+
+- id: ANKARA_SAGLAM
+  tur: kritik
+  metin: Hayri Bey Ankara'da check-up yaptırdı; kalbi sağlam çıktı, kalp ilaçlarını bıraktı.
+  kaynaklar: [nermin, sukru]
+
+- id: FATURALAR_ISTENDI
+  tur: kritik
+  metin: Hayri Bey geçen hafta altı yılın eczane faturalarını çıkarttırdı.
+  kaynaklar: [sukru]
+
+- id: DOKTOR_BOZUNTUSU
+  tur: kritik
+  metin: Hayri Bey o akşam "doktor bozuntusu" dedi ve pazartesi hesap göreceğini söyledi.
+  kaynaklar: [kerem]
+
+- id: VASIYET_DEGISECEK
+  tur: kritik
+  metin: Hayri Bey pazartesi notere gidip vasiyetini değiştirecekti. Bunu yalnızca Dr. Selim biliyordu.
+  kaynaklar: [selim]
+
+- id: NERMIN_BORC
+  tur: yaniltmaca
+  metin: Nermin Hanım'ın tefeciye gizli borcu var.
+  kaynaklar: [nermin]
+
+- id: NERMIN_TELEFON
+  tur: yaniltmaca
+  metin: Nermin Hanım 22:00 sularında mutfakta değil, arka koridorda telefondaydı.
+  kaynaklar: [sukru, nermin]
+
+- id: KEREM_PARA_RED
+  tur: yaniltmaca
+  metin: Kerem o akşam amcasından para istedi ve reddedildi.
+  kaynaklar: [kerem, sukru, nermin]
+
+- id: KEREM_UST_KATTA
+  tur: yaniltmaca
+  metin: Kerem yürüyüşte değildi; 22:13–22:25 arası üst kattaydı.
+  kaynaklar: [selim, kerem]
+
+- id: SUKRU_KOVULACAK
+  tur: yaniltmaca
+  metin: Hayri Bey Şükrü Usta'ya pazartesiden sonra evde işinin biteceğini söylemişti.
+  kaynaklar: [sukru, nermin, selim]
+
+- id: SUKRU_KAPIDA_2210
+  tur: yaniltmaca
+  metin: Şükrü Usta 22:10'da çalışma odasının kapısındaydı.
+  kaynaklar: [kerem, sukru]

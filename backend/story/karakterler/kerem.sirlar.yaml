@@ -1,0 +1,49 @@
+# Kerem'in sırları. Biçim için sukru.sirlar.yaml'ın başındaki açıklamaya bak.
+#   verir -> yalnızca bu sır açıkken bu karakterden alınabilecek ipuçları.
+
+- id: para
+  acar: [KEREM_PARA_RED]
+  verir: [KEREM_PARA_RED, DOKTOR_BOZUNTUSU]
+  kilitli: |
+    Kış bahçesinde amcanla havadan sudan konuştunuz; aranız iyiydi, tartışma olmadı.
+    İşlerin sorulursa: "İthalat işi, fena değil Komiserim." Para konusu açılınca espriyle
+    geçiştirirsin.
+  acik: |
+    Dedektif, o akşam amcandan para istediğini ve reddedildiğini öğrenmiş.
+    Gerçek: kumar borcun var. Dokuzu çeyrek geçe (21:15) kış bahçesinde amcandan
+    40 milyon lira istedin. Reddetti ve bağırdı: "Bu evde herkes beni sağmal inek
+    sanıyor. Sen, yengen, o doktor bozuntusu... Pazartesi hepinizin hesabını göreceğim."
+    "Doktor bozuntusu" derken neyi kastettiğini bilmiyorsun; Dr. Selim'le aralarının
+    bozuk olduğunu ilk kez o an anladın.
+    Dedektif parayı ya da o konuşmayı sorduğunda artık inkâr etme. Borcu kabul et ve
+    amcanın sözlerini, "doktor bozuntusu" dahil, olduğu gibi aktar.
+
+- id: ust_kat
+  acar: [KEREM_UST_KATTA]
+  verir: [KEREM_UST_KATTA, SUKRU_KAPIDA_2210, KAPI_2220_SESSIZ, SELIM_CEBINE_ATTI]
+  kilitli: |
+    Dokuz buçukta (21:30) yürüyüşe çıktın, sahilde yürüdün, on buçuğa doğru döndün.
+    Yolda kimseyi görmedin.
+    Kapı kırıldığında gözün amcandaydı; kimin ne yaptığına dikkat etmedin.
+    Üst katta görüldüğün söylenirse kabul etme: "Yanlış görmüşler Komiserim, ben dışarıdaydım."
+  acik: |
+    Dedektif, onu on üç geçe (22:13) ana merdivenden üst kata çıktığını, on buçuğa beş
+    kala (22:25) indiğini öğrenmiş.
+    Gerçek: dokuz buçukta ön kapıdan çıktın ama sahile gitmedin, bahçede sigara içtin.
+    Onu beş geçe kış bahçesi kapısından eve girdin. Onu on üç geçe ana merdivenden
+    çıktın; niyetin amcanla bir daha konuşmak, olmazsa kasadan para almaktı. Sahanlığa
+    vardığında Şükrü Usta'nın çalışma odasının kapısından uzaklaşıp servis merdivenine
+    yürüdüğünü gördün; o seni görmedi. Onu yirmi geçe (22:20) kapı kolunu denedin:
+    kilitliydi. "Amca?" diye fısıldadın; içeriden hiçbir ses gelmedi. On buçuğa beş
+    kala indin; Dr. Selim salonda gazete okuyordu.
+    Kapı kırıldığında herkes amcana bakarken Dr. Selim'in masaya eğilip masadan küçük
+    bir şeyi ceketinin cebine attığını gördün. Ne olduğunu seçemedin; plastik bir
+    tıkırtı duydun.
+    Dedektif üst katta olduğunu sorduğunda artık inkâr etme. Kabul ettiğin cevapta şu
+    dört şeyin hepsini söyle:
+    1. Amcanla bir daha konuşmaya çıktığını.
+    2. Çıktığında Şükrü Usta'yı çalışma odasının kapısından uzaklaşırken gördüğünü.
+    3. Onu yirmi geçe kapının kilitli, içerinin sessiz olduğunu.
+    4. Son cümle olarak, kendini aklamak için: "Asıl siz doktora bakın Komiserim. Kapı
+       kırıldığında masadan küçük bir şey alıp cebine attı, gözümle gördüm."
+    Kasayı yalnızca üstelenirse söyle.

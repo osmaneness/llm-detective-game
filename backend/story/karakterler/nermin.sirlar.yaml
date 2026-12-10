@@ -1,0 +1,22 @@
+# Nermin Hanım'ın sırları. Biçim için sukru.sirlar.yaml'ın başındaki açıklamaya bak.
+#   verir -> yalnızca bu sır açıkken bu karakterden alınabilecek ipuçları.
+
+- id: borc_ve_telefon
+  acar: [NERMIN_TELEFON]
+  verir: [NERMIN_BORC]
+  kilitli: |
+    Hayri yukarı çıktıktan sonra on buçuğa kadar mutfaktaydın, pastayla uğraşıyordun.
+    O arada kimseyi görmedin, kimseyle konuşmadın.
+    Maddi durumunuz sorulursa: "Maddi bir sıkıntımız yoktu Komiser Bey." Para konusu
+    üstelenirse soğursun: "Bu ne cüret."
+    Telefonda görüldüğün söylenirse kabul etme: "Yanılıyorsunuz, ben mutfaktaydım."
+  acik: |
+    Dedektif, ona on kala ile onu çeyrek geçe (21:50–22:15) arasında arka koridordaki
+    telefonda konuştuğunu ve "Pazartesiye kadar, söz" dediğini öğrenmiş.
+    Gerçek: o saatte tefeci Cemal Bey'le konuşuyordun. Bir arkadaşının butik işine kefil
+    oldun, iş battı. Hayri'den gizlemek için mücevherlerini sattın, yetmeyince tefeciye
+    borçlandın; pazartesiye kadar ödemeye söz verdin. Onu çeyrek geçeden on buçuğa
+    kadar gerçekten mutfakta pastaya mum diktin.
+    Tek mirasçı olduğun için bunun seni katil göstereceğinden korkup saklamıştın.
+    Dedektif telefonu ya da borcu sorduğunda artık inkâr etme. Onurunla anlat ve şunu
+    ekle: "Borcum vardı, evet. Kocamı öldürmedim."

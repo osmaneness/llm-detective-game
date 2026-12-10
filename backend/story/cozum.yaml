@@ -1,0 +1,50 @@
+# Oyunun çözümü. Hiçbir şüphelinin prompt'una girmez.
+#   katil          -> kodla karşılaştırılır (model karar vermez)
+#   yontem, sebep  -> hakem modele, oyuncunun gerekçesini karşılaştırması için verilir
+#   sonuclar       -> oyun sonu ekranındaki başlık ve metinler
+#   epilog         -> suçlamadan sonra oyuncuya gösterilen tam çözüm
+
+katil: selim
+
+yontem: |
+  Zehir konyak kadehinde değildi. Hayri Bey'in her gece saat 22:00'de içtiği tansiyon
+  ilacındaydı: Dr. Selim haftalık ilaç kutusundaki o akşamın kapsülünü zehirli bir
+  kapsülle değiştirdi. Hayri Bey ilacı kilitli odada kendi eliyle içti.
+
+sebep: |
+  Dr. Selim yıllardır Hayri Bey'e olmayan bir kalp hastalığı teşhisi koyup sahte
+  raporlarla pahalı ilaçlar yazıyor, parasını alıyordu. Hayri Bey bunu Ankara'daki
+  muayeneyle öğrendi ve onu ifşa edecek, savcılığa verecekti.
+
+sonuclar:
+  tam:
+    baslik: Dosya kapandı
+    metin: >-
+      Katili, yöntemi ve sebebi doğru buldunuz. Savcı iddianameyi sizin raporunuzla
+      yazdı; Dr. Selim Arıkan tutuklandı.
+  kazandin:
+    baslik: Katil yakalandı
+    metin: >-
+      Doğru kişiyi, doğru yöntemle suçladınız. Sebebi tam ortaya koyamadınız ama ilaç
+      kutusu Dr. Selim'in evinde bulununca gerisi kendiliğinden geldi.
+  yontem_yanlis:
+    baslik: Doğru kişi, çürük dosya
+    metin: >-
+      Dr. Selim gerçekten katildi, ama cinayeti nasıl işlediğini gösteremediniz.
+      Avukatı iddianızı mahkemede dağıttı; delil yetersizliğinden serbest kaldı.
+  yanlis_kisi:
+    baslik: Yanlış kişi
+    metin: >-
+      Suçladığınız kişi masumdu. Siz yanlış kapıyı çalarken gerçek katil delilleri
+      yok etti.
+
+epilog: |
+  Katil Dr. Selim Arıkan'dı.
+
+  Altı yıldır Hayri Bey'e olmayan bir kalp hastalığı için sahte raporlar düzenliyor, pahalı ilaçlar yazıp aradaki parayı cebine atıyordu. Hayri Bey iki hafta önce gizlice Ankara'da muayene oldu: kalbi sapasağlamdı. Perşembe günü doktoru aradı; pazartesi önce notere, sonra savcılığa gideceğini söyledi.
+
+  Selim cumartesi akşamı hazırlıklı geldi. Yediyi çeyrek geçe çalışma odasına çıktı ve haftalık ilaç kutusundaki o akşamın tansiyon kapsülünü, içini zehirle doldurduğu kapsülle değiştirdi. Hayri Bey odasına kendi girdi, kapıyı kendi kilitledi, saat tam onda ilacını suyla kendi içti. Kilitli odanın sırrı buydu: zehir odaya kurbandan önce girmişti.
+
+  Kapı kırıldığında Selim içeri ilk koşan oldu. "Zehir kadehte" diyerek gözleri Şükrü Usta'nın hazırladığı konyağa çevirdi ve o kargaşada ilaç kutusunu cebine attı. Oysa kadeh doluydu; Hayri Bey ona dokunmamıştı bile.
+
+  Ve bir şey daha. Hayri Bey Şükrü Usta'yı kovmayacaktı. Pazartesi notere götüreceği yeni vasiyette otuz yıllık kâhyasını emekli ediyor, müştemilatı ve bir aylığı ona bırakıyordu. "Bu evde işin bitiyor" derken kastettiği buydu.

@@ -1,0 +1,9 @@
+# Sürümler sabit: Render'da yerelde test edilenle aynı paketler kurulsun.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+pydantic-settings==2.16.4
+google-genai==3.8.0
+httpx==0.29.0
+PyYAML==6.0.4
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
