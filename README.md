@@ -10,6 +10,15 @@
 
 ## Oyun
 
+Ana menüden bir hikâye seçilir. Şu an iki hikâye var:
+
+| Hikâye | Zaman ve yer | Tarz |
+|---|---|---|
+| **Köşkte Ölüm** | 1997, Samsun | Kilitli oda, zehir, klasik köşk cinayeti |
+| **Son Perde** | 2025, Kadıköy | Gala gecesi, tiyatro kulisi, mazeret çözme |
+
+Aşağıdaki örnekler ilk hikâyeden.
+
 1997, Samsun, Atakum. Tütün tüccarı Hayri Bey, 60. yaş günü akşamı **içeriden kilitli** çalışma odasında zehirlenmiş hâlde bulunuyor. Komiser sizsiniz.
 
 - **Dört şüpheliyi serbest yazışarak sorgularsınız:** eşi Nermin Hanım, yeğeni Kerem, 30 yıllık kâhyası Şükrü Usta ve aile doktoru Dr. Selim. Hazır soru listesi yok; ne isterseniz sorarsınız.
@@ -17,7 +26,7 @@
 - Konuşmalarda ortaya çıkan ipuçları **dedektif defterinize kendiliğinden düşer.**
 - Hazır olduğunuzda katili suçlar, **nasıl** ve **neden** yaptığını kendi cümlelerinizle yazarsınız. Gerekçeniz değerlendirilir ve oyun sonu ekranı gelir.
 
-> **Spoiler:** `backend/story/` klasöründe çözüm de dahil bütün hikâye var. Oynamadan önce açmayın.
+> **Spoiler:** `backend/stories/` klasöründe çözümler de dahil bütün hikâyeler var. Oynamadan önce açmayın.
 
 ## Ne çözmeye çalıştım
 
@@ -67,7 +76,7 @@ FastAPI
 Her sır bir YAML dosyasında, iki metinle tutuluyor: yalnızca kapak hikâyesini içeren **kilitli** metin ve gerçeği içeren **açık** metin. Hangisinin prompt'a gireceğine kod karar veriyor: defterde sırrı açan ipucu varsa açık metin, yoksa kilitli metin.
 
 ```yaml
-# backend/story/karakterler/sukru.sirlar.yaml (kısaltılmış)
+# backend/stories/koskte-olum/karakterler/sukru.sirlar.yaml (kısaltılmış)
 - id: kapida_2210
   acar: [SUKRU_KAPIDA_2210]   # bu ipucu defterdeyse sır açılır
   verir: [SUKRU_KAPIDA_2210, HAYRI_2210_HAYATTA, NERMIN_TELEFON]  # yalnızca sır açıkken alınabilir
@@ -100,6 +109,9 @@ Uygulama yalnızca iki metotlu bir `LLMProvider` sözleşmesini tanıyor: `chat`
 ### Kota paylaşımı
 Ücretsiz katmanlar dakikada birkaç isteğe izin veriyor ve bu kota bütün oyuncular arasında paylaşılıyor. Tek bir oyuncu hepsini bitirmesin diye son 24 saatte **oyun başına 40**, **IP başına 100** soru sınırı var. IP limiti, "Yeni oyun"a basarak oyun limitini aşmayı engelliyor. Render bir proxy arkasında çalıştığı için gerçek IP `--proxy-headers` ile okunuyor.
 
+### Hikâyeler veri, kod değil
+Her hikâye `backend/stories/` altında bir klasör: menü bilgisi, tutanak, ipuçları, karakter dosyaları, sırlar ve çözüm. Hakemin ölçütleri de çözüm dosyasında. Backend açılışta klasörleri tarar; yeni bir hikâye eklemek için kod değil, yalnızca yeni bir klasör gerekiyor. İkinci hikâye bu şekilde eklendi. Canlı veritabanındaki eski oyunlar, açılışta çalışan küçük bir migration ile ilk hikâyeye bağlandı.
+
 ### Durum sunucuda
 Konuşmalar, defter ve suçlama veritabanında tutuluyor. İstemci yalnızca soru gönderiyor; defterine elle ipucu ekleyemiyor, sonucu değiştiremiyor.
 
@@ -129,16 +141,21 @@ backend/
     limits.py          günlük soru limiti
     db.py              tablolar
     providers/         gemini, groq, ollama, fallback, factory
-  story/
+  stories/
+    <hikâye>/              her hikâye bir klasör; yeni hikâye için kod değişmez
+    hikaye.yaml            menüde görünen bilgiler ve şüpheli listesi
     gercek.md              olayın tamamı; tek doğruluk kaynağı, hiçbir prompt'a girmez
     ipuclari.yaml          bütün ipuçları ve kimden alınabilecekleri
-    cozum.yaml             çözüm, sonuç metinleri, epilog
+    cozum.yaml             çözüm, hakem ölçütleri, sonuç metinleri, epilog
     olay_yeri_tutanagi.md  oyunun başında verilen tutanak
     karakterler/           ortak kurallar, her şüphelinin dosyası ve sırları
   ask.py               terminalden bir şüpheliye tek soru sorma aracı
 frontend/
   src/
-    App.tsx            sorgu odası ve defter
+    App.tsx            ana menü ile oyun arasında geçiş
+    Menu.tsx           hikâye seçimi
+    Game.tsx           sorgu odası ve defter
+    sessions.ts        her hikâyenin yarım kalan oyununu tarayıcıda saklar
     Accusation.tsx     suçlama ve oyun sonu ekranı
     api.ts             backend istemcisi
 render.yaml            Render deploy ayarları
@@ -169,7 +186,7 @@ Sonra `http://localhost:5173` adresini açın. Veritabanı kurmak gerekmez; `bac
 Arayüz olmadan bir şüpheliyi denemek için:
 ```powershell
 cd backend
-.venv\Scripts\python ask.py sukru "Konyağı bıraktıktan sonra yukarı çıktın mı?"
+.venv\Scripts\python ask.py koskte-olum sukru "Konyağı bıraktıktan sonra yukarı çıktın mı?"
 ```
 
 Kota derdi olmadan yerelde denemek için `.env` dosyasında `LLM_PROVIDER=ollama` yazılabilir (Ollama kurulu olmalı).
@@ -191,4 +208,5 @@ Tablolar sunucu ilk açıldığında kendiliğinden oluşuyor. GitHub'a yapılan
 - [x] Dört şüpheli, dedektif defteri, ipucu çıkarma
 - [x] Suçlama ve oyun sonu
 - [x] Groq yedeği, günlük limit, deploy
+- [x] Ana menü ve ikinci hikâye
 - [ ] Sesli sorgu ve ses tonu analizi

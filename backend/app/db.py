@@ -9,7 +9,7 @@ import uuid
 from collections.abc import Iterator
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint, create_engine
+from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint, create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 from .config import get_settings
@@ -36,6 +36,9 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+DEFAULT_STORY = "koskte-olum"
+
+
 class Base(DeclarativeBase):
     pass
 
@@ -46,6 +49,8 @@ class GameSession(Base):
     __tablename__ = "game_sessions"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    # Hangi hikâye oynanıyor. Çoklu hikâyeden önce açılan oyunlar ilk hikâyedir.
+    story_id: Mapped[str] = mapped_column(String(40), default=DEFAULT_STORY, server_default=DEFAULT_STORY)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
@@ -107,8 +112,26 @@ class QuestionLog(Base):
 
 
 def create_tables() -> None:
-    # Tablolar yoksa oluşturur. Şema değişikliği için ileride Alembic gerekir.
+    # Tablolar yoksa oluşturur. create_all var olan tabloya sütun EKLEMEZ.
     Base.metadata.create_all(engine)
+    _add_story_column()
+
+
+def _add_story_column() -> None:
+    """Küçük, elle yazılmış bir migration.
+
+    Canlı veritabanındaki game_sessions tablosu story_id sütunu yokken oluşturuldu.
+    Tek bir sütun için Alembic kurmak yerine açılışta kontrol edip ekliyoruz;
+    varsayılan değer sayesinde eski oyunlar ilk hikâyeye ait sayılır. SQLite ve
+    PostgreSQL ikisi de bu ALTER TABLE biçimini destekler. Şema daha çok
+    değişmeye başlarsa doğru araç Alembic olur.
+    """
+    columns = {column["name"] for column in inspect(engine).get_columns("game_sessions")}
+    if "story_id" not in columns:
+        with engine.begin() as conn:
+            conn.execute(text(
+                f"ALTER TABLE game_sessions ADD COLUMN story_id VARCHAR(40) NOT NULL DEFAULT '{DEFAULT_STORY}'"
+            ))
 
 
 def get_db() -> Iterator[Session]:

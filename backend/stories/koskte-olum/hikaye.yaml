@@ -1,0 +1,14 @@
+# Ana menüde ve oyun başlığında görünen bilgiler. Spoiler içermez.
+baslik: Köşkte Ölüm
+zaman_yer: 19 Ekim 1997, Pazar sabahı — Atakum, Samsun
+ozet: >-
+  Tütün tüccarı Hayri Bey, 60. yaş günü akşamı içeriden kilitli çalışma odasında
+  zehirlenmiş hâlde bulunuyor. Köşkte dört kişi var ve hepsinin saklayacak bir şeyi var.
+etiketler: [1997, Kilitli oda, Zehir]
+sira: 1
+suclama_ipucu: Zehri nasıl verdi? Kilitli odaya nasıl girdi? Sebebi neydi?
+supheliler:
+  - {id: nermin, ad: Nermin Hanım, rol: Eşi}
+  - {id: kerem, ad: Kerem, rol: Yeğeni}
+  - {id: sukru, ad: Şükrü Usta, rol: Kâhya}
+  - {id: selim, ad: Dr. Selim, rol: Aile doktoru}

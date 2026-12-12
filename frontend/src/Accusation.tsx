@@ -6,13 +6,14 @@ import { Suspect, Verdict } from "./api";
 const MAX_REASONING = 1500; // backend'deki AccuseRequest ile aynı
 
 interface AccuseDialogProps {
+  hint: string; // hikâyeye özel yer tutucu metin
   suspects: Suspect[];
   // Suçlamayı gönderir; hata olursa fırlatır, pencere hatayı gösterir.
   onSubmit: (suspectId: string, reasoning: string) => Promise<void>;
   onCancel: () => void;
 }
 
-export function AccuseDialog({ suspects, onSubmit, onCancel }: AccuseDialogProps) {
+export function AccuseDialog({ suspects, hint, onSubmit, onCancel }: AccuseDialogProps) {
   const [suspectId, setSuspectId] = useState("");
   const [reasoning, setReasoning] = useState("");
   const [sending, setSending] = useState(false);
@@ -61,7 +62,7 @@ export function AccuseDialog({ suspects, onSubmit, onCancel }: AccuseDialogProps
             onChange={(event) => setReasoning(event.target.value)}
             maxLength={MAX_REASONING}
             rows={6}
-            placeholder="Zehri nasıl verdi? Kilitli odaya nasıl girdi? Sebebi neydi?"
+            placeholder={hint}
           />
         </label>
 

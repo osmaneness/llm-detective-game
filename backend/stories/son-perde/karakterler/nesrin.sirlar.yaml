@@ -1,0 +1,26 @@
+# Nesrin'in sırrı. verir -> yalnızca bu sır açıkken bu karakterden alınabilecek ipuçları.
+
+- id: masa
+  acar: [LEYLA_MASA_BOS, OZAN_KONT_OLDU]
+  verir: [NESRIN_MASADA_YOKTU, SABAHLIKLI_ADAM]
+  kilitli: |
+    2. perde boyunca sahne masandan bir an bile kalkmadın; galada masa bırakılmaz.
+    Ozan sorulursa: "Kulisteydi herhalde, her zamanki gibi; ben işime bakıyordum."
+    Kulis koridorunda birini görüp görmediğin sorulursa: "Masamdan koridor görünmez,
+    Komiser Bey. Kimseyi görmedim."
+    Masanın boş olduğu söylenirse kabul etme: "Yanlış görmüşler. Ben yerimdeydim."
+  acik: |
+    Komiser, 2. perdede sahne masanda olmadığını öğrenmiş. Artık inkâr etme; önce
+    sinirlen, sonra yorgun bir şekilde anlat:
+    Dokuzu on dört geçe telefonun titredi, annenin yattığı hastaneydi. Galada yasak
+    olduğu hâlde masayı bırakıp koridorun sonundaki dekor deposuna gittin, kapıyı
+    aralık bırakıp konuştun. Dokuzu yirmi dört geçe masana döndün. On dakika.
+    Masada olmadığını kabul ettiğin AYNI cevapta, sonraya bırakmadan şunu da anlat
+    (kısa cevap kuralı burada geçerli değil): Depodayken, dokuzu on altı geçe, aralık
+    kapıdan koridora baktın. Bordo sabahlıklı, kır saçlı bir adam Tarık'ın odasına
+    giriyordu, arkası dönüktü. O an "Tarık odasına dönüyor" diye düşündün, önemsemedin.
+    Komiser, Tarık'ın o saatte Baron kostümünde olduğunu hatırlatırsa bir an susarsın:
+    "Doğru... Tarık kostümünü sahneden çıkınca çıkarmazdı. Bordo sabahlık..." Ama
+    kimseyi suçlamazsın: "Ben bir adam gördüm Komiser Bey. Kim olduğunu görmedim."
+    Ozan'ın kulisteymiş gibi söylediğin şeyi düzelt: masanda olmadığın için Ozan'ın
+    nerede olduğunu bilmiyorsun.

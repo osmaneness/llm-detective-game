@@ -6,6 +6,15 @@ export interface Message {
   content: string;
 }
 
+export interface StoryInfo {
+  id: string;
+  title: string;
+  setting: string; // zaman ve yer
+  summary: string;
+  tags: string[];
+  accuse_hint: string; // suçlama formundaki yer tutucu
+}
+
 export interface Suspect {
   id: string;
   name: string;
@@ -34,6 +43,7 @@ export interface Verdict {
 
 export interface GameState {
   session_id: string;
+  story: StoryInfo;
   suspects: Suspect[];
   scene_report: string;
   notebook: NotebookEntry[];
@@ -78,8 +88,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json();
 }
 
-export function createSession(): Promise<GameState> {
-  return request("/api/sessions", { method: "POST" });
+export function listStories(): Promise<StoryInfo[]> {
+  return request("/api/stories");
+}
+
+export function createSession(storyId: string): Promise<GameState> {
+  return request("/api/sessions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ story_id: storyId }),
+  });
 }
 
 export function getSession(sessionId: string): Promise<GameState> {

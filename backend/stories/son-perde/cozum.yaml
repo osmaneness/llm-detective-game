@@ -1,0 +1,63 @@
+# Oyunun çözümü. Hiçbir şüphelinin prompt'una girmez.
+# Alanların anlamı için koskte-olum/cozum.yaml'ın başındaki açıklamaya bak.
+
+katil: kenan
+
+yontem: |
+  Balo sahnesinde Kont'u Kenan değil, maskeli kostümüyle Ozan oynadı. Kenan "midem kötü"
+  diyerek Ozan'ı kendi yerine sahneye çıkardı; kamera ve seyirciler önünde sahnede
+  olduğu sanılırken bordo sabahlığıyla Tarık'ın odasına girdi, onu Altın Perde
+  heykelciğiyle öldürdü, heykelciği sildi, ortak lavaboda elini kolunu yıkadı ve
+  kostümünü geri alıp son sahneye çıktı.
+
+sebep: |
+  Tarık, Kenan'la otuz yıl önce birlikte kurdukları tiyatronun binasını bir otel
+  şirketine satıyordu; Kenan bunu perde arasında öğrendi. Bina Tarık'ındı, Kenan'ın
+  hiçbir hakkı yoktu. Ömrünü verdiği sahne kapanacaktı.
+
+hakem_yontem: >-
+  Oyuncu, balo sahnesinde maskeli Kont'u Kenan'ın değil başka birinin (Ozan'ın, yedek
+  oyuncunun) oynadığını, yani Kenan'ın sahnede olduğu sanılırken aslında kulise gittiğini
+  söylüyorsa true. Kostüm ya da maske değişimiyle sahte mazeret kurduğu fikri yeterlidir.
+  Yalnızca "heykelcikle vurdu" diyorsa, Kenan'ın sahnede nasıl görünüp kulise gidebildiğini
+  açıklamıyorsa ya da hiç yöntem belirtmiyorsa false.
+
+hakem_sebep: >-
+  Oyuncu, sebebin tiyatronun / binanın satılması (otele satış, tiyatronun kapanması,
+  Kenan'ın ömrünü verdiği sahneyi kaybetmesi) olduğunu söylüyorsa true. Para, kıskançlık,
+  roller, Leyla ya da başka bir sebep söylüyorsa veya hiç sebep belirtmiyorsa false.
+
+sonuclar:
+  tam:
+    baslik: Perde iniyor
+    metin: >-
+      Katili, mazeretini nasıl kurduğunu ve sebebini doğru buldunuz. Kenan Erol sorgu
+      odasında tek kelime etmedi; ama dosyanız o kadar sağlamdı ki konuşmasına gerek kalmadı.
+  kazandin:
+    baslik: Maske düştü
+    metin: >-
+      Doğru kişiyi, mazeretindeki boşlukla birlikte suçladınız. Sebebi tam ortaya
+      koyamadınız ama savcı satış protokolünü dosyaya ekleyince gerisi kendiliğinden geldi.
+  yontem_yanlis:
+    baslik: Kayıtta sahnede
+    metin: >-
+      Kenan Erol gerçekten katildi, ama salon kamerası onu balo sahnesinde gösteriyordu ve
+      siz bunun nasıl olabildiğini açıklayamadınız. Avukatı kaydı mahkemede oynattı; dava düştü.
+  yanlis_kisi:
+    baslik: Yanlış rol
+    metin: >-
+      Suçladığınız kişi masumdu. Siz yanlış kişinin peşindeyken gerçek katil son sahnede
+      eğilip selam verdi ve evine gitti.
+
+epilog: |
+  Katil Kenan Erol'du.
+
+  Kuytu Sahne'yi otuz yıl önce Tarık'la birlikte kurmuştu, ama bina Tarık'ındı. Perde arasında Tarık ona binayı bir otel şirketine sattığını söyledi: "Pazartesi imzalıyorum, sana da bir pay ayırırım, sesini çıkarma." Kenan'ın evi, ailesi, hayatı o sahneydi.
+
+  On dakika içinde planını kurdu. Ozan'a gidip "midem altüst oldu, balo sahnesinde Kont'u sen oyna, maske var, repliği yok" dedi. Ozan galada ilk kez sahneye çıkacaktı; sevinçle kabul etti ve kimseye söylemedi. Böylece salon kamerası ve üç yüz seyirci, Kenan'ın bütün balo sahnesi boyunca sahnede olduğuna tanıklık etti.
+
+  Oysa Kenan bordo sabahlığıyla kulis koridorundaydı. Dokuzu on altı geçe Tarık'ın odasına girdi ve onu Altın Perde heykelciğiyle öldürdü. Heykelciği makyaj havlusuyla sildi, ortak lavaboda elini kolunu yıkadı, havluyu kirli çamaşır sepetine attı. Dokuzu yirmi sekiz geçe Ozan'dan kostümünü geri aldı ve son sahneye Kont olarak çıktı.
+
+  Bütün planı iki küçük tesadüf bozdu. Nesrin o on dakika boyunca masasında değil, koridorun sonundaki depodaydı ve bordo sabahlıklı adamı gördü; Tarık sanmıştı, oysa Tarık o saatte Baron kostümündeydi. Leyla ise dans ederken Kont'un ondan uzun olduğunu fark etmişti.
+
+  Makyaj havlusu ertesi sabah kirli çamaşır sepetinde bulundu. Kenan Erol hiçbir zaman itiraf etmedi.

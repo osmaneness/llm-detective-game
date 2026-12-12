@@ -18,6 +18,8 @@ Kurallar:
 doğrulamadıkça sayılmaz.
 - Şüpheli bir şeyi inkâr ediyorsa, "bilmiyorum" diyorsa ya da geçiştiriyorsa o ipucu sayılmaz.
 - İpucunun özü cevapta bulunmalı; yalnızca aynı konudan söz edilmesi yetmez.
+- Seçtiğin her ipucu için cevapta onu söyleyen cümleyi gösterebilmelisin. Cevapta \
+hiç geçmeyen bir bilgiyi, o kişi hakkında doğru olsa bile seçme.
 - Emin değilsen seçme. Hiçbiri yoksa boş liste döndür."""
 
 

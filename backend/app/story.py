@@ -1,23 +1,32 @@
 """Hikâye dosyalarını okur ve oyunun kurallarını (hangi ipucu ne zaman alınabilir) uygular.
 
+Her hikâye stories/<id>/ altında bir klasördür:
+  hikaye.yaml            menüde görünen bilgiler ve şüpheli listesi (spoiler yok)
+  olay_yeri_tutanagi.md  oyunun başında gösterilen tutanak
+  ipuclari.yaml          bütün ipuçları ve kimden alınabilecekleri
+  cozum.yaml             katil, hakem ölçütleri, sonuç metinleri, epilog
+  karakterler/           ortak kurallar, her şüphelinin dosyası ve sırları
+
+Yeni hikâye eklemek kod değişikliği gerektirmez; yeni bir klasör yeterlidir.
 Buradaki hiçbir şey model çağırmaz; hepsi saf veri ve küme işlemleri.
 """
 
+import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
 
-# İzin verilen şüpheliler. suspect_id istemciden geldiği için dosya adını doğrudan
-# ondan üretmiyoruz; bu sözlükte olmayan her şey reddedilir.
-SUSPECTS: dict[str, dict[str, str]] = {
-    "nermin": {"name": "Nermin Hanım", "role": "Eşi"},
-    "kerem": {"name": "Kerem", "role": "Yeğeni"},
-    "sukru": {"name": "Şükrü Usta", "role": "Kâhya"},
-    "selim": {"name": "Dr. Selim", "role": "Aile doktoru"},
-}
-
 SCENE_REPORT = "tutanak"  # başlangıç ipuçlarının kaynağı
+
+# Hikâye ve şüpheli kimlikleri istemciden gelir. Dosya yoluna dönüşmeden önce
+# hem biçimi hem de gerçekten var olup olmadıkları kontrol edilir.
+_ID = re.compile(r"^[a-z0-9-]{1,40}$")
+
+
+class UnknownStoryError(ValueError):
+    pass
 
 
 class UnknownSuspectError(ValueError):
@@ -49,48 +58,97 @@ class Solution:
     katil: str
     yontem: str
     sebep: str
+    hakem_yontem: str  # hakem modelin yöntem için ölçütü
+    hakem_sebep: str   # hakem modelin sebep için ölçütü
     sonuclar: dict[str, dict[str, str]]  # sonuç anahtarı -> {baslik, metin}
     epilog: str
 
 
-def load_solution(story_dir: Path) -> Solution:
-    raw = yaml.safe_load((story_dir / "cozum.yaml").read_text(encoding="utf-8"))
-    return Solution(
-        katil=raw["katil"],
-        yontem=raw["yontem"].strip(),
-        sebep=raw["sebep"].strip(),
-        sonuclar=raw["sonuclar"],
-        epilog=raw["epilog"].strip(),
+@dataclass(frozen=True)
+class Story:
+    id: str
+    dir: Path
+    baslik: str
+    zaman_yer: str
+    ozet: str
+    etiketler: tuple[str, ...]
+    sira: int
+    suclama_ipucu: str
+    suspects: dict[str, dict[str, str]]  # şüpheli id'si -> {name, role}, sıralı
+
+    def check_suspect(self, suspect_id: str) -> None:
+        if suspect_id not in self.suspects:
+            raise UnknownSuspectError(suspect_id)
+
+    def scene_report(self) -> str:
+        return (self.dir / "olay_yeri_tutanagi.md").read_text(encoding="utf-8")
+
+    def clues(self) -> dict[str, Clue]:
+        raw = yaml.safe_load((self.dir / "ipuclari.yaml").read_text(encoding="utf-8"))
+        return {
+            item["id"]: Clue(item["id"], item["tur"], item["metin"], frozenset(item["kaynaklar"]))
+            for item in raw
+        }
+
+    def secrets(self, suspect_id: str) -> list[Secret]:
+        self.check_suspect(suspect_id)
+        path = self.dir / "karakterler" / f"{suspect_id}.sirlar.yaml"
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        return [
+            Secret(
+                id=item["id"],
+                acar=frozenset(item["acar"]),
+                verir=frozenset(item.get("verir", [])),
+                kilitli=item["kilitli"].strip(),
+                acik=item["acik"].strip(),
+            )
+            for item in raw
+        ]
+
+    def solution(self) -> Solution:
+        raw = yaml.safe_load((self.dir / "cozum.yaml").read_text(encoding="utf-8"))
+        return Solution(
+            katil=raw["katil"],
+            yontem=raw["yontem"].strip(),
+            sebep=raw["sebep"].strip(),
+            hakem_yontem=raw["hakem_yontem"].strip(),
+            hakem_sebep=raw["hakem_sebep"].strip(),
+            sonuclar=raw["sonuclar"],
+            epilog=raw["epilog"].strip(),
+        )
+
+
+def _read_story(story_dir: Path) -> Story:
+    raw = yaml.safe_load((story_dir / "hikaye.yaml").read_text(encoding="utf-8"))
+    return Story(
+        id=story_dir.name,
+        dir=story_dir,
+        baslik=raw["baslik"],
+        zaman_yer=raw["zaman_yer"],
+        ozet=raw["ozet"].strip(),
+        etiketler=tuple(str(tag) for tag in raw.get("etiketler", [])),
+        sira=raw.get("sira", 99),
+        suclama_ipucu=raw.get("suclama_ipucu", "Nasıl yaptı? Sebebi neydi?"),
+        suspects={s["id"]: {"name": s["ad"], "role": s["rol"]} for s in raw["supheliler"]},
     )
 
 
-def check_suspect(suspect_id: str) -> None:
-    if suspect_id not in SUSPECTS:
-        raise UnknownSuspectError(suspect_id)
-
-
-def load_clues(story_dir: Path) -> dict[str, Clue]:
-    raw = yaml.safe_load((story_dir / "ipuclari.yaml").read_text(encoding="utf-8"))
-    return {
-        item["id"]: Clue(item["id"], item["tur"], item["metin"], frozenset(item["kaynaklar"]))
-        for item in raw
-    }
-
-
-def load_secrets(story_dir: Path, suspect_id: str) -> list[Secret]:
-    check_suspect(suspect_id)
-    path = story_dir / "karakterler" / f"{suspect_id}.sirlar.yaml"
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
-    return [
-        Secret(
-            id=item["id"],
-            acar=frozenset(item["acar"]),
-            verir=frozenset(item.get("verir", [])),
-            kilitli=item["kilitli"].strip(),
-            acik=item["acik"].strip(),
-        )
-        for item in raw
+@lru_cache
+def list_stories(stories_dir: Path) -> tuple[Story, ...]:
+    """hikaye.yaml dosyası olan her klasör bir hikâyedir. Sunucu açıkken önbellekte tutulur."""
+    found = [
+        _read_story(path)
+        for path in stories_dir.iterdir()
+        if path.is_dir() and _ID.match(path.name) and (path / "hikaye.yaml").is_file()
     ]
+    return tuple(sorted(found, key=lambda story: (story.sira, story.id)))
+
+
+def get_story(stories_dir: Path, story_id: str) -> Story:
+    for story in list_stories(stories_dir):
+        if story.id == story_id:
+            return story
+    raise UnknownStoryError(story_id)
 
 
 def starting_clue_ids(clues: dict[str, Clue]) -> list[str]:

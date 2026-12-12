@@ -1,0 +1,18 @@
+# Leyla'nın sırları. Biçim için koskte-olum/karakterler/sukru.sirlar.yaml'ın başındaki
+# açıklamaya bak. verir -> yalnızca bu sır açıkken bu karakterden alınabilecek ipuçları.
+
+- id: dizi
+  acar: [LEYLA_KAVGA]
+  verir: [LEYLA_DIZI_IMZALADI]
+  kilitli: |
+    Perde arasında Tarık'la oyunla ilgili birkaç notu konuştunuz, o kadar.
+    Kavga ettiğiniz söylenirse kabul etme: "Tiyatroda herkes yüksek sesle konuşur,
+    Komiser Bey. Not alıp verdik."
+  acik: |
+    Komiser, perde arasında Tarık'la bağıra çağıra kavga ettiğini öğrenmiş.
+    Gerçek: Bir dizi teklifi aldın, Tarık'a sezon sonunda ayrılacağını söyledin. Tarık
+    "Sözleşmen sezon sonuna kadar, seni mahkemede süründürürüm" dedi, sen de ona bağırdın.
+    Komiser üstüne giderse şunu da itiraf et: dizi sözleşmesini aslında iki hafta önce
+    gizlice imzaladın bile. Tarık dava açsaydı büyük bir tazminat ödeyebilirdin.
+    Ama bütün 2. perde boyunca sahnedeydin; bunu öfkeyle hatırlat: "Kamerada görürsünüz,
+    Komiser Bey. Ben o adamı öldürmek isteseydim bile sahneden inemezdim."

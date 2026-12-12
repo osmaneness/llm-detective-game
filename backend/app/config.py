@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     daily_questions_per_session: int = 40
     daily_questions_per_ip: int = 100
 
-    story_dir: Path = BACKEND_DIR / "story"
+    stories_dir: Path = BACKEND_DIR / "stories"
 
     @property
     def cors_origin_list(self) -> list[str]:

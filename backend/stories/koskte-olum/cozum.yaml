@@ -16,6 +16,16 @@ sebep: |
   raporlarla pahalı ilaçlar yazıyor, parasını alıyordu. Hayri Bey bunu Ankara'daki
   muayeneyle öğrendi ve onu ifşa edecek, savcılığa verecekti.
 
+# Hakem modelin ölçütleri: oyuncunun gerekçesinde hangi fikir varsa "doğru" sayılır.
+hakem_yontem: >-
+  Oyuncu, zehrin kurbanın içtiği ilaçla / kapsülle / ilaç kutusu yoluyla verildiğini
+  söylüyorsa true. Zehrin kadehte, konyakta ya da yemekte olduğunu söylüyorsa veya hiç
+  yöntem belirtmiyorsa false.
+hakem_sebep: >-
+  Oyuncu, doktorun sahte hastalık / sahte rapor / gereksiz ilaç yoluyla kurbanı
+  dolandırdığını ve bunun ortaya çıkacak olmasını söylüyorsa true. Başka bir sebep
+  söylüyorsa veya hiç sebep belirtmiyorsa false.
+
 sonuclar:
   tam:
     baslik: Dosya kapandı

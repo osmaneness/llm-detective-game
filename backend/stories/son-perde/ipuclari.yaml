@@ -1,0 +1,108 @@
+# Dedektif defterine düşebilecek ipuçlarının TAM listesi.
+# Biçim için koskte-olum/ipuclari.yaml'ın başındaki açıklamaya bak.
+
+# ---------- Tutanaktan (oyun başında defterde) ----------
+
+- id: OLUM_ZAMANI
+  tur: baslangic
+  metin: Tarık 21:10'da sahneden çıkıp odasına gitti; 21:37'de Baron kostümüyle ölü bulundu.
+  kaynaklar: [tutanak]
+
+- id: HEYKELCIK
+  tur: baslangic
+  metin: Başına kendi Altın Perde ödülü heykelciğiyle vurulmuş. Heykelcik silinmiş, üzerinde hiç parmak izi yok.
+  kaynaklar: [tutanak]
+
+- id: KAMERA_KAYDI
+  tur: baslangic
+  metin: Salon kamerası 2. perdenin tamamını kaydetti; balo sahnesinde (21:12–21:28) Kont sahnede dans ediyor.
+  kaynaklar: [tutanak]
+
+- id: BALO_MASKELI
+  tur: baslangic
+  metin: Balo sahnesinde herkes yüzü tamamen kapatan maske takar. Kont'un bu sahnede repliği yok.
+  kaynaklar: [tutanak]
+
+- id: LAVABO_KAN
+  tur: baslangic
+  metin: Kulis koridorundaki ortak lavabonun giderinde kan izi var.
+  kaynaklar: [tutanak]
+
+- id: OTEL_DOSYASI
+  tur: baslangic
+  metin: Tarık'ın masasında binanın bir otel şirketine satışı için ön protokol vardı. İmza 17 Mart Pazartesi.
+  kaynaklar: [tutanak]
+
+- id: SAHNE_KAPISI
+  tur: baslangic
+  metin: Sahne kapısı kamerası 20:00–21:50 arası kimsenin binadan çıkmadığını, girmediğini gösteriyor.
+  kaynaklar: [tutanak]
+
+# ---------- Sorgulardan ----------
+
+- id: LEYLA_KONT_FARKLI
+  tur: kritik
+  metin: Balo sahnesinde Kont, Leyla'nın ayağına iki kez bastı ve ondan uzundu. Kenan provalarda bu dansta hiç hata yapmamıştı.
+  kaynaklar: [leyla]
+
+- id: LEYLA_MASA_BOS
+  tur: kritik
+  metin: Leyla dokuzu yirmi geçe sahneden kulise baktığında sahne masası boştu; Nesrin yerinde değildi.
+  kaynaklar: [leyla]
+
+- id: OZAN_KONT_OLDU
+  tur: kritik
+  metin: Balo sahnesinde Kont'u Kenan değil, maskeyle Ozan oynadı. Kenan perde arasında "midem kötü, kimseye söyleme" diyerek rica etmişti.
+  kaynaklar: [ozan]
+
+- id: KENAN_ISLAK_KOL
+  tur: kritik
+  metin: Dokuzu yirmi sekiz geçe kostümü geri alırken Kenan nefes nefeseydi; gömleğinin kolları ıslaktı.
+  kaynaklar: [ozan]
+
+- id: KENAN_TARIK_KAVGA
+  tur: kritik
+  metin: Perde arasında Ozan, Kenan'ın Tarık'ın odasında "Otuz yıl bu sahneyi beraber kurduk, satamazsın!" diye bağırdığını duydu.
+  kaynaklar: [ozan]
+
+- id: NESRIN_MASADA_YOKTU
+  tur: kritik
+  metin: Nesrin 21:14–21:24 arası sahne masasında değildi; koridorun sonundaki dekor deposunda hastaneyle telefonda konuşuyordu.
+  kaynaklar: [nesrin]
+
+- id: SABAHLIKLI_ADAM
+  tur: kritik
+  metin: Nesrin dokuzu on altı geçe bordo sabahlıklı, kır saçlı bir adamın Tarık'ın odasına girdiğini gördü; o an Tarık sandı.
+  kaynaklar: [nesrin]
+
+- id: KENAN_BORDO_SABAHLIK
+  tur: kritik
+  metin: Kenan Erol perde aralarında bordo bir sabahlık giyer.
+  kaynaklar: [leyla, ozan, nesrin, kenan]
+
+- id: KENAN_TUVALETTEYDIM
+  tur: kritik
+  metin: Kenan, balo sahnesi boyunca kulis koridorundaki tuvalette olduğunu ve Tarık'ın kapısının önünden geçtiğini kabul etti.
+  kaynaklar: [kenan]
+
+# ---------- Yanıltmacalar ----------
+
+- id: LEYLA_KAVGA
+  tur: yaniltmaca
+  metin: Perde arasında Leyla ile Tarık dizi teklifi yüzünden bağıra çağıra kavga etti; Tarık onu dava etmekle tehdit etti.
+  kaynaklar: [ozan, nesrin, kenan]  # Leyla bunu ancak sırrı açılınca kabul eder
+
+- id: LEYLA_DIZI_IMZALADI
+  tur: yaniltmaca
+  metin: Leyla dizi sözleşmesini gizlice imzalamıştı; Tarık'ın davası onu büyük bir tazminata sokabilirdi.
+  kaynaklar: [leyla]
+
+- id: NESRIN_SATISI_BILIYORDU
+  tur: yaniltmaca
+  metin: Nesrin binanın satılacağını bir hafta önce öğrenmişti; satış olursa 22 yıllık işini kaybedecekti.
+  kaynaklar: [nesrin, kenan]
+
+- id: OZAN_ASAGILANDI
+  tur: yaniltmaca
+  metin: Tarık provalarda Ozan'ı herkesin önünde aşağılıyor, ona "ömür boyu yedek" diyordu.
+  kaynaklar: [leyla, ozan, nesrin, kenan]

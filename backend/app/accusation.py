@@ -12,16 +12,13 @@ katil yanlışsa hakem hiç çağrılmaz, doğruysa da model yalnızca iki boole
 from .providers.base import LLMProvider
 from .story import Solution
 
+# Ölçütler hikâyeye göre değişir; cozum.yaml'daki hakem_yontem ve hakem_sebep'ten gelir.
 SYSTEM = """Bir dedektiflik oyununda hakemsin. Oyuncunun yazdığı gerekçeyi doğru çözümle \
 karşılaştırıp iki soruya cevap vereceksin.
 
-yontem_dogru: Oyuncu, zehrin kurbanın içtiği ilaçla / kapsülle / ilaç kutusu yoluyla \
-verildiğini söylüyorsa true. Zehrin kadehte, konyakta ya da yemekte olduğunu söylüyorsa \
-veya hiç yöntem belirtmiyorsa false.
+yontem_dogru: {yontem}
 
-sebep_dogru: Oyuncu, doktorun sahte hastalık / sahte rapor / gereksiz ilaç yoluyla \
-kurbanı dolandırdığını ve bunun ortaya çıkacak olmasını söylüyorsa true. Başka bir sebep \
-söylüyorsa veya hiç sebep belirtmiyorsa false.
+sebep_dogru: {sebep}
 
 Cömert ol: oyuncunun aynı fikri kendi sözleriyle anlatması yeterlidir; ayrıntı eksikliği \
 ya da yazım hatası yanlış sayılmaz. Ama fikir hiç yoksa true verme.
@@ -48,7 +45,8 @@ async def judge_reasoning(
         f"DOĞRU SEBEP\n{solution.sebep}\n\n"
         f"OYUNCUNUN GEREKÇESİ (üç tırnak arasında)\n\"\"\"\n{reasoning}\n\"\"\""
     )
-    result = await provider.structured(SYSTEM, prompt, SCHEMA)
+    system = SYSTEM.format(yontem=solution.hakem_yontem, sebep=solution.hakem_sebep)
+    result = await provider.structured(system, prompt, SCHEMA)
     # `is True`: model şema dışına çıkıp "true" (metin) gibi bir şey döndürürse sayma.
     return result.get("yontem_dogru") is True, result.get("sebep_dogru") is True
 

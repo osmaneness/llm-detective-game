@@ -1,0 +1,15 @@
+# Ana menüde ve oyun başlığında görünen bilgiler. Spoiler içermez.
+baslik: Son Perde
+zaman_yer: 14 Mart 2025, Cuma gecesi — Kuytu Sahne, Moda, Kadıköy
+ozet: >-
+  Usta oyuncu Tarık Demirel, kendi yazıp yönettiği oyunun galasında, perde açıkken
+  kulisinde ölü bulunuyor. Salonda üç yüz seyirci, arkada bir kamera, kulislerde dört
+  kişi var. Hepsinin mazereti sağlam görünüyor.
+etiketler: [2025, Tiyatro, Gala gecesi]
+sira: 2
+suclama_ipucu: Nasıl yaptı? O sırada nerede olması gerekiyordu? Sebebi neydi?
+supheliler:
+  - {id: leyla, ad: Leyla Sunar, rol: Başrol oyuncusu}
+  - {id: ozan, ad: Ozan Tekin, rol: Yedek oyuncu}
+  - {id: nesrin, ad: Nesrin Aydın, rol: Sahne amiri}
+  - {id: kenan, ad: Kenan Erol, rol: Kurucu ortak, oyuncu}
