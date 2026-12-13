@@ -1,0 +1,66 @@
+# Oyunun çözümü. Hiçbir şüphelinin prompt'una girmez.
+# Alanların anlamı için koskte-olum/cozum.yaml'ın başındaki açıklamaya bak.
+
+katil: orhan
+
+yontem: |
+  Orhan, Necdet'i 00:20 civarında, 00:30'dan önce odasında kâğıt şişiyle öldürdü; sonra
+  yandaki çay ocağında elini yıkayıp Aysel'in fotokopisini sobada yaktı. Necdet'in 23:48'de
+  yazıp ona verdiği düzeltme notunu cebinde tuttu; 00:40'ta mürettiphaneye inince zil
+  çalmadan asansörü açıp notu oradan çıkarıyormuş gibi yaptı. Böylece Necdet 00:42'de
+  sağmış, kendisi de 00:15'ten beri mürettiphanedeymiş gibi göründü.
+
+sebep: |
+  Orhan iki yıldır müteahhit Cemil Taşkın'dan aylık rüşvet alıp onun hakkındaki haberleri
+  engelliyordu. Aysel'in getirdiği muhasebe defteri fotokopisinde ödemeler "Ekspres Y.İ."
+  diye geçiyordu. Necdet bunun Orhan olduğunu öğrenmiş, sabaha istifasını istemiş, yoksa
+  haberi onun adıyla basacağını söylemişti.
+
+hakem_yontem: >-
+  Oyuncu, düzeltme notunun Necdet'in sağ olduğunu kanıtlamadığını (notun daha önce, 23:48'de
+  yazıldığını, Orhan'ın elinde olduğunu, Orhan'ın onu asansöre kendisinin koyduğunu ya da
+  asansörden "bulmuş gibi" yaptığını) söylüyorsa true. Ya da Necdet'in 00:30'dan önce
+  öldürüldüğünü ve Orhan'ın o sırada mürettiphanede değil yukarıda (çay ocağında / 2. katta)
+  olduğunu, mürettiphane mazeretinin sahte olduğunu açıklıyorsa true. Yalnızca "şişle vurdu"
+  diyorsa, mazeretin nasıl kurulduğunu ya da neden çöktüğünü hiç açıklamıyorsa false.
+
+hakem_sebep: >-
+  Oyuncu, sebebin Orhan'ın Taşkın'dan rüşvet / para alması ve bunun ortaya çıkacak olması
+  (Aysel'in haberindeki defter, "Ekspres Y.İ." ödemeleri, Necdet'in istifasını istemesi ya da
+  onu ifşa edecek olması) olduğunu söylüyorsa true. Kıskançlık, terfi, haberin ertelenmesi,
+  başka bir sebep söylüyorsa veya hiç sebep belirtmiyorsa false.
+
+sonuclar:
+  tam:
+    baslik: Manşet
+    metin: >-
+      Katili, mazeretini nasıl kurduğunu ve sebebini doğru buldunuz. Pazartesi günü Sabah
+      Ekspresi'nin manşetinde Aysel Ünal'ın haberi vardı; altında Orhan Sevim'in adıyla.
+  kazandin:
+    baslik: Son düzeltme
+    metin: >-
+      Doğru kişiyi, mazeretindeki boşlukla birlikte suçladınız. Sebebi tam ortaya
+      koyamadınız ama Taşkın'ın muhasebecisi ifade verince gerisi kendiliğinden geldi.
+  yontem_yanlis:
+    baslik: Saat 00.42
+    metin: >-
+      Orhan Sevim gerçekten katildi, ama düzeltme notu Necdet'i 00:42'de sağ gösteriyordu ve
+      siz bunun nasıl olabildiğini açıklayamadınız. Avukatı notu mahkemede okuttu; dava düştü.
+  yanlis_kisi:
+    baslik: Tekzip
+    metin: >-
+      Suçladığınız kişi masumdu. Ertesi sabah gazete bayilere her zamanki gibi ulaştı; gerçek
+      katil de her sabah olduğu gibi işine geldi.
+
+epilog: |
+  Katil Orhan Sevim'di.
+
+  Orhan iki yıldır müteahhit Cemil Taşkın'dan her ay para alıyor, Taşkın İnşaat hakkındaki haberleri gazeteden uzak tutuyordu. Aysel'in getirdiği muhasebe defteri fotokopisinde bu ödemeler "Ekspres Y.İ." diye geçiyordu. Necdet kim olduğunu anladı; 23:35'te Orhan'ı santralden aratıp odasına çağırdı ve sabaha istifasını istedi. Feride bu konuşmayı dinledi ama dinlediği anlaşılmasın diye sustu.
+
+  Orhan odadan çıkarken Necdet ona bir düzeltme notu verdi: "Çıkarken aşağı yolla." Notun altında, Necdet'in her zamanki gibi, saat yazıyordu: 23.48. Orhan notu cebine koydu.
+
+  Gece yarısını çeyrek geçe Necdet'in odasına bir kez daha girdi. Necdet kararını değiştirmedi. Orhan masadaki kâğıt şişini kaptı. Şişin sapını mendiliyle sildi, fotokopiyi dosyadan aldı, yandaki çay ocağında elini yıkayıp kâğıtları sobada yaktı. Aysel tam o sırada Necdet'in kapısını çaldı; cevap alamayınca geri döndü. Feride'nin bağladığı Ankara telefonu da boşuna çaldı.
+
+  00:40'ta Orhan servis merdiveninden mürettiphaneye indi. Zil çalmadan asansörün kapağını açtı ve cebindeki notu oradan çıkarıyormuş gibi yaptı: "Bak usta, Necdet Bey düzeltme yollamış." Polise de bunu anlattı: not 00:42'de gelmişti, demek ki Necdet o saatte sağdı; kendisi de çeyrek geçeden beri Rıza Usta'nın yanındaydı. Rıza Usta, o yarım saati depoda rakı içerek geçirdiği anlaşılmasın diye ses etmedi.
+
+  Ertesi gün sobanın külünde fotokopinin yanmamış bir köşesi bulundu; üzerinde "Ekspres Y.İ." okunuyordu. Orhan Sevim hiçbir zaman itiraf etmedi.

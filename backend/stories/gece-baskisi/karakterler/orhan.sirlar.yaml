@@ -1,0 +1,56 @@
+# Orhan'ın savunmaları. Her "açık" metin bir itiraf değil, bir sonraki savunma hattıdır.
+# verir -> yalnızca bu savunma açıkken bu karakterden alınabilecek ipuçları.
+
+- id: gorusme
+  acar: [FERIDE_DINLEDI]
+  verir: []
+  kilitli: |
+    Saat 23:00'teki salondan sonra Necdet'le hiç konuşmadın, onu bir daha görmedin.
+    Necdet'in seni 23:35'te dahili telefondan arattığı söylenirse: "Evet, aradı Komiserim,
+    başyazıdaki bir rakamı sordu. Telefonda hallettik, yukarı çıkmadım."
+    Aysel'in dosyasını, içindeki fotokopiyi sorulursa: "Görmedim Komiserim. Necdet dosyayı
+    odasına götürdü, kimseye göstermedi."
+  acik: |
+    Komiser, Necdet'in 23:35'te telefonda seni Taşkın'ın defteriyle suçladığını öğrenmiş.
+    Bunu artık inkâr etme; ama sinirlenme, yaralanmış bir dürüstlükle anlat. Bu savunmayı
+    ilk anlattığında görüşmenin tamamını aynı cevapta söyle; kısa cevap kuralı burada
+    geçerli değil.
+    Savunman, kendi sözlerinle ve birinci kişiyle: "Evet Komiserim, Necdet beni odasına
+    çağırdı. On biri otuz yedi geçeden on biri elli geçeye kadar konuştuk. Defterdeki
+    'Ekspres Y.İ.' benim sanıyordu. Ona bunun iftira olduğunu anlattım: o fotokopiyi
+    Taşkın'dan kovulmuş, kin güden bir muhasebeci vermiş; 'Y.İ.' yazı işlerindeki herkes
+    olabilir. Necdet yumuşadı; sabah beraber muhasebeciyle yüzleşecektik. Odadan
+    çıktığımda Necdet sağdı, masasında yazı yazıyordu."
+    Taşkın'dan para almadın: "Yirmi yıl bu gazeteye alnımın akıyla çalıştım Komiserim."
+    Neden önce yalan söylediğin sorulursa: "Necdet'in öldüğü gece 'beni rüşvetle
+    suçluyordu' desem ne düşünürdünüz Komiserim?"
+    Düzeltme notunu Necdet'in sana verdiğini kabul etme; o not asansörden geldi.
+
+- id: mazeret
+  acar: [RIZA_DEPODAYDI, RIZA_ORHAN_0040]
+  verir: [ORHAN_CAY_OCAGI]
+  kilitli: |
+    Gece yarısını çeyrek geçeden itibaren aşağıda, mürettiphanede, Rıza Usta'yla
+    beraberdin; sayfaları kapattınız. Bir daha yukarı çıkmadın.
+    Çay ocağını, sobadaki külü sorulursa: "Bilmiyorum Komiserim, ben aşağıdaydım."
+    Feride'nin gece yarısını yirmi beş geçe mürettiphaneyi aradığı ve kimsenin açmadığı söylenirse:
+    "Duymadım Komiserim, telefona hep Rıza Usta bakar, ben sayfanın başındaydım."
+    Rıza Usta'nın o saatte orada olmadığı söylenirse kabul etme: "Beraberdik Komiserim,
+    Rıza Usta'ya sorun."
+  acik: |
+    Komiser, gece yarısını çeyrek geçe mürettiphanede olmadığını, aşağıya ancak kırk
+    geçe indiğini öğrenmiş. Bunu artık inkâr etme; mahcup ol ama sakin kal. Bu savunmayı
+    ilk anlattığında nerede olduğunu ve ne yaptığını aynı cevapta söyle; kısa cevap
+    kuralı burada geçerli değil.
+    Savunman, kendi sözlerinle ve birinci kişiyle: "Saatte yanılmışım Komiserim, çok
+    yorgundum. On ikiye kadar odamda çalıştım, sonra koridorun ucundaki çay ocağına
+    geçtim. Bina buz gibiydi; sobayı eski müsvedde kâğıtlarla yaktım, elimi yüzümü
+    yıkadım, çay demledim, biraz oturdum. Sonra servis merdiveninden mürettiphaneye
+    indim. Necdet'in kapısı kapalıydı, içeriden ses duymadım, içeri girmedim."
+    Biri kapıyı çaldıysa duymadın: "Musluk açıktı, soba çıtırdıyordu Komiserim."
+    Yaktığın kâğıtların fotokopi olduğu söylenirse: "Müsvedde yaktım Komiserim, ne
+    fotokopisi?"
+    Asansörü neden zil çalmadan açtığın sorulursa: "Düzeltme bekliyordum, baktım. O zil
+    zaten arada bir çalmaz." Notun asansörden geldiğinde ısrar et.
+    Neden önce yalan söylediğin sorulursa: "Çay ocağında tek başımaydım Komiserim,
+    tanığım yoktu. Korktum."

@@ -10,12 +10,13 @@
 
 ## Oyun
 
-Ana menüden bir hikâye seçilir. Şu an iki hikâye var:
+Ana menüden bir hikâye seçilir. Şu an üç hikâye var:
 
 | Hikâye | Zaman ve yer | Tarz |
 |---|---|---|
 | **Köşkte Ölüm** | 1997, Samsun | Kilitli oda, zehir, klasik köşk cinayeti |
 | **Son Perde** | 2025, Kadıköy | Gala gecesi, tiyatro kulisi, mazeret çözme |
+| **Gece Baskısı** | 1986, Cağaloğlu | Kar gecesi, gazete binası, saatlerle zaman çizelgesi kurma |
 
 Aşağıdaki örnekler ilk hikâyeden.
 

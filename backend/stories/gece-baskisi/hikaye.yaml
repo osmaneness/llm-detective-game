@@ -1,0 +1,15 @@
+# Ana menüde ve oyun başlığında görünen bilgiler. Spoiler içermez.
+baslik: Gece Baskısı
+zaman_yer: 24 Ocak 1986, Cuma gecesi — Sabah Ekspresi binası, Cağaloğlu
+ozet: >-
+  Ertesi sabahın gazetesi baskıya girerken genel yayın müdürü Necdet Kalaycı odasında
+  ölü bulunuyor. Dışarıda kar yolları kapatmış, içeride rotatif dönüyor. Binada dört kişi
+  var; her biri o gece nerede olduğunu çok iyi hatırlıyor.
+etiketler: [1986, Gazete, Kar gecesi]
+sira: 3
+suclama_ipucu: Necdet Bey ne zaman ve nasıl öldü? Katilin mazereti neden tutmuyor? Sebebi neydi?
+supheliler:
+  - {id: aysel, ad: Aysel Ünal, rol: Muhabir}
+  - {id: orhan, ad: Orhan Sevim, rol: Yazı işleri müdürü}
+  - {id: riza, ad: Rıza Usta, rol: Mürettiphane şefi}
+  - {id: feride, ad: Feride Akın, rol: Santral memuru}

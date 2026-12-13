@@ -1,0 +1,135 @@
+# Dedektif defterine düşebilecek ipuçlarının TAM listesi.
+# Biçim için koskte-olum/ipuclari.yaml'ın başındaki açıklamaya bak.
+
+# ---------- Tutanaktan (oyun başında defterde) ----------
+
+- id: OLUM
+  tur: baslangic
+  metin: Necdet Kalaycı boynundan, masasındaki kâğıt şişiyle öldürülmüş; cesedi 01:10'da Aysel Ünal buldu.
+  kaynaklar: [tutanak]
+
+- id: SIS_SILINMIS
+  tur: baslangic
+  metin: Kâğıt şişinin sapı silinmiş, üzerinde hiç parmak izi yok.
+  kaynaklar: [tutanak]
+
+- id: EKLER_YOK
+  tur: baslangic
+  metin: Aysel'in Taşkın İnşaat dosyasındaki "muhasebe defterinden 3 sayfa" fotokopi eki kayıp.
+  kaynaklar: [tutanak]
+
+- id: SOBA_KUL
+  tur: baslangic
+  metin: 2. kattaki çay ocağının sobasında yeni yanmış kâğıt külü var.
+  kaynaklar: [tutanak]
+
+- id: DUZELTME_NOTU
+  tur: baslangic
+  metin: Necdet'in yeşil mürekkepli düzeltme notunun altında "23.48" yazıyor; Orhan Sevim'e göre not 00:42'de asansörle mürettiphaneye geldi.
+  kaynaklar: [tutanak]
+
+- id: KAPALI_BINA
+  tur: baslangic
+  metin: 23:00–01:40 arası binaya kimse girip çıkmadı; bodrumdaki dokuz işçi 00:12'den beri birlikte.
+  kaynaklar: [tutanak]
+
+# ---------- Sorgulardan ----------
+
+- id: FERIDE_DAHILI_2335
+  tur: kritik
+  metin: Saat 23:35'te Necdet, santral üzerinden Orhan'ın dahili hattını arattı.
+  kaynaklar: [feride]
+
+- id: FERIDE_MURETTIPHANE_CEVAPSIZ
+  tur: kritik
+  metin: Feride 00:25'te mürettiphaneyi iki kez aradı; telefonu kimse açmadı.
+  kaynaklar: [feride]
+
+- id: FERIDE_NECDET_CEVAPSIZ
+  tur: kritik
+  metin: Feride 00:35'te Ankara'dan gelen acil bir telefonu Necdet'e bağladı; uzun uzun çaldı, açılmadı. Necdet telefonu hep hemen açardı.
+  kaynaklar: [feride]
+
+- id: FERIDE_AYSEL_MERDIVEN
+  tur: kritik
+  metin: Feride, Aysel'in 00:28'de ana merdivenden 2. kata çıktığını, 00:32'de indiğini gördü.
+  kaynaklar: [feride]
+
+- id: FERIDE_DINLEDI
+  tur: kritik
+  metin: Feride 23:35 konuşmasını dinledi; Necdet, Orhan'a Taşkın'ın defterindeki "Ekspres Y.İ." ödemelerini sordu ve sabaha istifasını istedi, yoksa haberi onun adıyla basacaktı.
+  kaynaklar: [feride]
+
+- id: AYSEL_DEFTER
+  tur: kritik
+  metin: Aysel'in fotokopisindeki Taşkın defterinde "Ekspres Y.İ." adına iki yıldır aylık ödeme vardı; Necdet "önce birini kendim konuşacağım" deyip haberi erteledi.
+  kaynaklar: [aysel]
+
+- id: AYSEL_FERIDE_DINLER
+  tur: kritik
+  metin: Feride santraldeki konuşmaları dinler; Aysel ve Rıza Usta bunu biliyor.
+  kaynaklar: [aysel, riza]
+
+- id: AYSEL_RIZA_DEPODA
+  tur: kritik
+  metin: Aysel 00:20 civarı avluda sigara içerken Rıza Usta'yı kâğıt deposunda, elinde bir şişeyle gördü.
+  kaynaklar: [aysel]
+
+- id: AYSEL_0030_KAPI
+  tur: kritik
+  metin: Aysel 00:30'da Necdet'in kapısını çaldı ve seslendi; içeriden ışık geliyordu ama cevap yoktu.
+  kaynaklar: [aysel]
+
+- id: AYSEL_MUSLUK
+  tur: kritik
+  metin: Aysel 00:30'da 2. kattayken koridorun ucundaki çay ocağından musluk sesi geliyordu.
+  kaynaklar: [aysel]
+
+- id: NOTU_ORHAN_CIKARDI
+  tur: kritik
+  metin: Düzeltme notunu asansörden mürettiphanede Orhan kendi eliyle çıkardı.
+  kaynaklar: [riza, orhan]
+
+- id: RIZA_DEPODAYDI
+  tur: kritik
+  metin: Rıza Usta 00:12–00:38 arası kâğıt deposunda içiyordu; mürettiphanede kimse yoktu.
+  kaynaklar: [riza]
+
+- id: RIZA_ORHAN_0040
+  tur: kritik
+  metin: Orhan mürettiphaneye ancak 00:40'ta, servis merdiveninden indi; yüzü bembeyazdı, üstü yanık kâğıt kokuyordu.
+  kaynaklar: [riza]
+
+- id: RIZA_ZIL_CALMADI
+  tur: kritik
+  metin: Orhan notu "bulduğunda" asansörün zili çalmamıştı; Orhan kapağı zil çalmadan açtı.
+  kaynaklar: [riza]
+
+- id: ORHAN_CAY_OCAGI
+  tur: kritik
+  metin: Orhan, 00:40'tan önce 2. kattaki çay ocağında olduğunu, sobayı kâğıtla yaktığını kabul etti.
+  kaynaklar: [orhan]
+
+# ---------- Yanıltmacalar ----------
+
+- id: AYSEL_KAVGA
+  tur: yaniltmaca
+  metin: >-
+    23:00'te Aysel, haberi ertelenince Necdet'e salonda bağırdı: "Haberimi şişe mi
+    geçiriyorsunuz? Başka gazeteye götürürüm!"
+  kaynaklar: [aysel, orhan, riza, feride]
+
+- id: RIZA_FOTODIZGI
+  tur: yaniltmaca
+  metin: Necdet fotodizgiye geçmeye karar vermişti; Rıza Usta'nın ekibi işsiz kalacaktı, geçen hafta bağırarak tartıştılar.
+  kaynaklar: [riza, orhan, feride]
+
+- id: FERIDE_SEKRETER
+  tur: yaniltmaca
+  metin: Necdet bu hafta Feride'ye bahardan itibaren genç bir sekreter alacağını söylemişti; Feride çok kırılmıştı.
+  kaynaklar: [feride, orhan, aysel]
+
+- id: FERIDE_ANAHTAR
+  tur: yaniltmaca
+  metin: Necdet'in odasının yedek anahtarı Feride'de; santralde yalnız çalışıyordu.
+  kaynaklar: [feride, orhan]
